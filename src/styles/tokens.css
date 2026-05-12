@@ -1,0 +1,228 @@
+/* ============================================================
+   McFadyen Digital — Color + Type tokens
+   ============================================================
+   Source of truth: uploads/branding.md (Brand Guidelines)
+   All hex values and type scale below are copied directly from
+   the brand guide; nothing is invented.
+   
+   FONT SUBSTITUTION NOTE
+   ----------------------
+   The brand mandates **Aptos** (Microsoft's exclusive typeface
+   for Word/PowerPoint/Outlook, successor to Calibri). Aptos is
+   not openly licensed for the web, so this system substitutes
+   **Inter** as the closest open humanist/neo-grotesque match
+   (also tested: Figtree, Archivo). Both have similar x-height,
+   open apertures, and a 1-story 'a'. When using these tokens
+   inside Microsoft 365, swap --font-sans back to "Aptos".
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---------- CORE BRAND COLORS (from branding.md §5) ---------- */
+  --mcf-white:       #FFFFFF;  /* backgrounds */
+  --mcf-dark:        #191919;  /* primary text / contrast */
+  --mcf-red:         #E00000;  /* primary highlight */
+  --mcf-darker-red:  #7A0000;  /* secondary highlight */
+  --mcf-silver:      #BDBDBD;  /* offset / neutral */
+  --mcf-yellow:      #F8AA35;  /* support hue */
+  --mcf-dark-orange: #FF5804;  /* support hue */
+
+  /* ---------- EXTENDED NEUTRAL SCALE ----------
+     Drawn from the deck's theme palette. Use in charts,
+     diagrams, data viz only (per §5 rules). */
+  --mcf-neutral-0:   #FFFFFF;
+  --mcf-neutral-50:  #F6F6F6;
+  --mcf-neutral-100: #EDEDED;
+  --mcf-neutral-200: #DEDEDE;
+  --mcf-neutral-300: #BDBDBD;  /* = silver */
+  --mcf-neutral-400: #909090;
+  --mcf-neutral-500: #505050;
+  --mcf-neutral-600: #393939;
+  --mcf-neutral-700: #303030;
+  --mcf-neutral-800: #191919;  /* = McF Dark */
+  --mcf-neutral-900: #101010;
+  --mcf-neutral-1000:#000000;
+
+  /* ---------- RED TINTS (chart/diagram use only) ---------- */
+  --mcf-red-900:     #4A0000;
+  --mcf-red-800:     #7A0000;  /* = darker-red */
+  --mcf-red-700:     #AA0000;
+  --mcf-red-600:     #E00000;  /* = mcf-red */
+  --mcf-red-500:     #FF3333;
+  --mcf-red-400:     #FF6666;
+  --mcf-red-300:     #FF9999;
+  --mcf-red-200:     #FFCCCC;
+  --mcf-red-100:     #FFE5E5;
+
+  /* ---------- SEMANTIC TOKENS (surface + text) ----------
+     Use these in UI / components. Light theme defaults. */
+  --bg:              var(--mcf-white);
+  --bg-alt:          var(--mcf-neutral-50);
+  --bg-inverse:      var(--mcf-dark);
+  --surface:         var(--mcf-white);
+  --surface-raised:  var(--mcf-white);
+
+  --fg:              var(--mcf-dark);          /* body text */
+  --fg-muted:        var(--mcf-neutral-500);   /* secondary */
+  --fg-subtle:       var(--mcf-neutral-400);   /* tertiary / captions */
+  --fg-on-red:       var(--mcf-white);
+  --fg-on-dark:      var(--mcf-white);
+  --fg-inverse:      var(--mcf-white);
+
+  --accent:          var(--mcf-red);
+  --accent-hover:    var(--mcf-darker-red);
+  --accent-press:    #5A0000;
+
+  --border:          var(--mcf-neutral-200);
+  --border-strong:   var(--mcf-dark);
+  --divider:         var(--mcf-neutral-100);
+
+  --focus-ring:      var(--mcf-red);
+
+  /* ---------- TYPOGRAPHY ---------- */
+  /* Primary: Aptos (proprietary) → substituted with Inter */
+  --font-sans: "Aptos", "Inter", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  /* Aptos variable-font weights called out in the guide.
+     Mapped to nearest Inter weights. */
+  --fw-body:       400;   /* guide says 360 (Aptos variable)  */
+  --fw-light:      300;
+  --fw-medium:     500;
+  --fw-bold:       700;   /* guide says 630 (Aptos variable) */
+  --italic-slant: -10deg; /* Aptos variable italic; not used in Inter */
+
+  /* Heading scale — copied from branding.md §4 */
+  --fs-h1:     96px;
+  --fs-h2:     60px;
+  --fs-h3:     48px;
+  --fs-h4:     34px;
+  --fs-h5:     24px;
+  --fs-subtitle:16px;
+  --fs-body:   16px;
+  --fs-small:  14px;   /* min per accessibility rule */
+  --fs-caption:12px;
+  --fs-overline:12px;
+
+  --lh-tight:   1.05;
+  --lh-heading: 1.15;
+  --lh-body:    1.5;
+  --lh-loose:   1.7;
+
+  --ls-overline: 0.20em;   /* 20% spacing per guide */
+  --ls-caps:     0.08em;
+  --ls-display: -0.02em;
+
+  /* ---------- LAYOUT / SPACING ---------- */
+  /* 4px base; numeric space scale */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* ---------- RADII ---------- */
+  /* Brand is built on SQUARES (stable, structural) — corners
+     stay sharp. Radii here are intentionally small. */
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px; /* rare — only for tags/badges */
+
+  /* ---------- ELEVATION ----------
+     Shadow system is restrained. The brand signals elevation
+     through red accents and hard-edged outlines, not blur. */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(25,25,25,0.06), 0 1px 1px rgba(25,25,25,0.04);
+  --shadow-2: 0 2px 6px rgba(25,25,25,0.08), 0 1px 2px rgba(25,25,25,0.06);
+  --shadow-3: 0 8px 24px rgba(25,25,25,0.10), 0 2px 4px rgba(25,25,25,0.06);
+  --shadow-red: 0 4px 16px rgba(224,0,0,0.18);
+  --inset-top-red: inset 0 3px 0 var(--mcf-red);
+
+  /* ---------- MOTION ---------- */
+  --ease-standard: cubic-bezier(.2,.0,.2,1);
+  --ease-out:      cubic-bezier(0,0,.2,1);
+  --ease-in:       cubic-bezier(.4,0,1,1);
+  --dur-fast:      120ms;
+  --dur-base:      200ms;
+  --dur-slow:      320ms;
+}
+
+/* ============================================================
+   Base type styles
+   ============================================================ */
+html { font-family: var(--font-sans); color: var(--fg); background: var(--bg); }
+body { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--fw-body); margin: 0; }
+
+/* Headings — all Aptos; H1/H2 Light, H3 Bold, H4 Regular, H5 Bold */
+h1, .h1 {
+  font-size: var(--fs-h1); font-weight: var(--fw-light);
+  line-height: var(--lh-tight); letter-spacing: var(--ls-display);
+  margin: 0 0 .4em; text-wrap: balance;
+}
+h2, .h2 {
+  font-size: var(--fs-h2); font-weight: var(--fw-light);
+  line-height: var(--lh-tight); letter-spacing: var(--ls-display);
+  margin: 0 0 .4em; text-wrap: balance;
+}
+h3, .h3 {
+  font-size: var(--fs-h3); font-weight: var(--fw-bold);
+  line-height: var(--lh-heading); margin: 0 0 .4em;
+}
+h4, .h4 {
+  font-size: var(--fs-h4); font-weight: 400;
+  line-height: var(--lh-heading); margin: 0 0 .5em;
+}
+h5, .h5 {
+  font-size: var(--fs-h5); font-weight: var(--fw-bold);
+  line-height: var(--lh-heading); margin: 0 0 .5em;
+}
+
+.subtitle { font-size: var(--fs-subtitle); font-weight: var(--fw-bold); }
+p, .body   { font-size: var(--fs-body); font-weight: var(--fw-body); line-height: var(--lh-body); }
+.caption   { font-size: var(--fs-caption); font-style: italic; font-weight: var(--fw-light); color: var(--fg-muted); }
+.overline  {
+  font-size: var(--fs-overline); font-weight: var(--fw-medium);
+  text-transform: uppercase; letter-spacing: var(--ls-overline);
+  color: var(--fg-muted);
+}
+
+/* Eyebrow / section label — frequent in the master deck (all-caps, red) */
+.eyebrow {
+  font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: var(--ls-overline);
+  color: var(--mcf-red);
+}
+
+/* Links — body rule: black underlined (per §6). Red reserved for accent-only links. */
+a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--mcf-red); }
+a.accent { color: var(--mcf-red); }
+
+code, pre, kbd, samp, .mono { font-family: var(--font-mono); font-size: 0.94em; }
+
+/* ============================================================
+   Utility surfaces
+   ============================================================ */
+.surface-dark { background: var(--mcf-dark); color: var(--fg-on-dark); }
+.surface-red  { background: var(--mcf-red);  color: var(--fg-on-red); }
+.surface-alt  { background: var(--bg-alt); }
+
+/* Capsules / tags — the one place rounded is allowed */
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: var(--ls-caps);
+  border-radius: var(--radius-pill);
+  background: var(--mcf-dark); color: var(--mcf-white);
+}
+.tag--red   { background: var(--mcf-red); color: var(--mcf-white); }
+.tag--ghost { background: transparent; color: var(--mcf-dark); border: 1px solid var(--mcf-dark); }
